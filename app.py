@@ -16,7 +16,7 @@ try:
 except Exception:
     TENSORFLOW_AVAILABLE = False
 
-os.chdir('c:/Users/paolo/Data Science/4 Visual Studio/Loan')
+BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 
 st.set_page_config(page_title='Loan Approval Predictor', page_icon='💰', layout='centered')
 st.title('Loan Approval Prediction App')
@@ -24,7 +24,7 @@ st.write('Enter applicant details to predict whether the loan will be approved.'
 
 @st.cache_resource
 def train_model():
-    df = pd.read_csv('loan.csv')
+    df = pd.read_csv(os.path.join(BASE_DIR, 'loan.csv'))
     X = df.drop(columns=['Loan Approved'])
     y = df['Loan Approved'].astype(int)
 
